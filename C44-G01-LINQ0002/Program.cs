@@ -60,6 +60,15 @@
             var skipWhile1 = numbers1.SkipWhile(n => n % 3 != 0);
             var skipWhile2 = numbers1.SkipWhile((n, i) => n >= i);
             #endregion
+            #region Quantifiers
+            bool hasEi = words.Any(w => w.Contains("ei"));
+            var outOfStockGroups = ListGenerators.ProductList
+                .GroupBy(p => p.Category)
+                .Where(g => g.Any(p => p.UnitsInStock == 0));
+            var allInStockGroups = ListGenerators.ProductList
+                .GroupBy(p => p.Category)
+                .Where(g => g.All(p => p.UnitsInStock > 0));
+            #endregion
         }
     }
 }
