@@ -50,6 +50,16 @@
                 .Select(c => c.CompanyName.Length >= 3 ? c.CompanyName.Substring(c.CompanyName.Length - 3) : c.CompanyName);
             var allLast3 = productLast3.Concat(customerLast3);
             #endregion
+            #region Partitioning Operators
+            var waOrders = ListGenerators.CustomerList
+                .Where(c => c.Region == "WA")
+                .SelectMany(c => c.Orders);
+            var first3 = waOrders.Take(3);
+            var skip2 = waOrders.Skip(2);
+            var takeWhile = numbers1.TakeWhile((n, i) => n >= i);
+            var skipWhile1 = numbers1.SkipWhile(n => n % 3 != 0);
+            var skipWhile2 = numbers1.SkipWhile((n, i) => n >= i);
+            #endregion
         }
     }
 }
