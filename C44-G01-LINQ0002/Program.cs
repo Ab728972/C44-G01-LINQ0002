@@ -69,6 +69,21 @@
                 .GroupBy(p => p.Category)
                 .Where(g => g.All(p => p.UnitsInStock > 0));
             #endregion
+            #region Grouping Operators
+            List<int> nums = new List<int> { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
+            var remainderGroups = nums.GroupBy(n => n % 5);
+            var letterGroups = words.GroupBy(w => w[0]);
+            string[] anagrams = { "from", "salt", "earn", "last", "near", "form" };
+            var anagramGroups = anagrams.GroupBy(w => new string(w.OrderBy(c => c).ToArray()));
+            #endregion
+
+            #region Transformation Operators
+            var names = ListGenerators.ProductList.Select(p => p.ProductName);
+            var caseWords = words.Select(w => new { Upper = w.ToUpper(), Lower = w.ToLower() });
+            var productInfo = ListGenerators.ProductList
+                .Select(p => new { p.ProductID, p.ProductName, Price = p.UnitPrice });
+            var positionMatches = numbers1.Select((n, i) => n == i);
+            #endregion
         }
     }
 }
