@@ -36,6 +36,20 @@
                                    let min = g.Min(p => p.UnitPrice)
                                    select new { g.Key, Products = g.Where(p => p.UnitPrice == min) };
             #endregion
+            #region Set Operators
+            var uniqueCategories = ListGenerators.ProductList.Select(p => p.Category).Distinct();
+            var productLetters = ListGenerators.ProductList.Select(p => p.ProductName[0]);
+            var customerLetters = ListGenerators.CustomerList.Select(c => c.CompanyName[0]);
+            var uniqueLetters = productLetters.Union(customerLetters).Distinct();
+            var commonLetters = productLetters.Intersect(customerLetters);
+            var productOnlyLetters = productLetters.Except(customerLetters);
+
+            var productLast3 = ListGenerators.ProductList
+                .Select(p => p.ProductName.Length >= 3 ? p.ProductName.Substring(p.ProductName.Length - 3) : p.ProductName);
+            var customerLast3 = ListGenerators.CustomerList
+                .Select(c => c.CompanyName.Length >= 3 ? c.CompanyName.Substring(c.CompanyName.Length - 3) : c.CompanyName);
+            var allLast3 = productLast3.Concat(customerLast3);
+            #endregion
         }
     }
 }
